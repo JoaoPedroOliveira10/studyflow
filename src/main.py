@@ -1,7 +1,6 @@
 import json
 import os
 
-
 FILE = "tasks.json"
 
 
@@ -17,21 +16,40 @@ def save_tasks(tasks):
         json.dump(tasks, f, indent=4)
 
 
+def show_progress(tasks):
+    if not tasks:
+        print("Nenhuma tarefa ainda.")
+        return
+
+    done = sum(1 for t in tasks if t["done"])
+    total = len(tasks)
+    percent = (done / total) * 100
+
+    print(f"\n📊 Progresso: {done}/{total} tarefas concluídas ({percent:.0f}%)\n")
+
+
 def add_task(tasks):
     task = input("Digite a tarefa: ")
     if task.strip() == "":
-        print("Tarefa inválida!")
+        print("❌ Tarefa inválida!")
         return
     tasks.append({"task": task, "done": False})
+    save_tasks(tasks)
+    print("✅ Tarefa adicionada!")
 
 
 def list_tasks(tasks):
+    print("\n📋 LISTA DE TAREFAS\n")
+
     if not tasks:
         print("Nenhuma tarefa.")
         return
+
     for i, t in enumerate(tasks):
         status = "✔" if t["done"] else "❌"
         print(f"{i} - {t['task']} [{status}]")
+
+    show_progress(tasks)
 
 
 def complete_task(tasks):
@@ -39,27 +57,39 @@ def complete_task(tasks):
     try:
         i = int(input("Número da tarefa: "))
         tasks[i]["done"] = True
+        save_tasks(tasks)
+        print("✔ Tarefa concluída!")
     except (ValueError, IndexError):
-        print("Erro!")
+        print("❌ Erro ao concluir tarefa!")
 
 
 def delete_task(tasks):
     list_tasks(tasks)
     try:
         i = int(input("Número da tarefa: "))
-        tasks.pop(i)
+
+        confirm = input("Tem certeza que deseja remover? (s/n): ")
+
+        if confirm.lower() == "s":
+            tasks.pop(i)
+            save_tasks(tasks)
+            print("🗑️ Tarefa removida!")
+        else:
+            print("❌ Operação cancelada.")
+
     except (ValueError, IndexError):
-        print("Erro!")
+        print("❌ Erro ao remover tarefa!")
 
 
 def main():
     tasks = load_tasks()
 
     while True:
-        print("\n1. Adicionar")
-        print("2. Listar")
-        print("3. Concluir")
-        print("4. Remover")
+        print("\n=== 📚 StudyFlow CLI ===")
+        print("1. Adicionar tarefa")
+        print("2. Listar tarefas")
+        print("3. Concluir tarefa")
+        print("4. Remover tarefa")
         print("5. Sair")
 
         op = input("Escolha: ")
@@ -74,9 +104,10 @@ def main():
             delete_task(tasks)
         elif op == "5":
             save_tasks(tasks)
+            print("💾 Dados salvos. Até mais!")
             break
         else:
-            print("Opção inválida")
+            print("❌ Opção inválida!")
 
 
 if __name__ == "__main__":
