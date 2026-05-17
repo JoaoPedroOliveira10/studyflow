@@ -1,36 +1,45 @@
 # 📚 StudyFlow CLI
 
-> Aplicação simples e eficiente para organização de tarefas de estudo via terminal.
+StudyFlow CLI é um gerenciador de tarefas desenvolvido em Python para auxiliar estudantes na organização dos estudos diretamente pelo terminal.
 
 ---
 
-## 🎯 Problema
+## 🚀 Funcionalidades
 
-Muitos estudantes têm dificuldade em organizar suas rotinas de estudo, esquecendo tarefas e perdendo produtividade.
-
----
-
-## 💡 Solução
-
-O **StudyFlow CLI** foi desenvolvido para ajudar na organização de tarefas de forma simples e prática, permitindo:
-
-- Adicionar tarefas  
-- Listar tarefas  
-- Marcar como concluídas  
-- Remover tarefas  
-- Visualizar progresso  
+- Adicionar tarefas
+- Listar tarefas
+- Marcar tarefas como concluídas
+- Remover tarefas
+- Exibir progresso das tarefas
+- Receber dicas de estudo através de API pública
 
 ---
 
-## ⚙️ Funcionalidades
+## 🌐 Integração com API
 
-✔ Adicionar tarefas  
-✔ Listar tarefas  
-✔ Concluir tarefas  
-✔ Remover tarefas com confirmação  
-✔ Salvamento automático  
-✔ Indicador de progresso  
+O projeto utiliza a API pública Advice Slip para fornecer dicas de estudo e produtividade ao usuário.
+
+API utilizada:
+
+https://api.adviceslip.com/advice
 
 ---
 
-## 🖥️ Exemplo de uso
+## 🛠️ Tecnologias utilizadas
+
+- Python
+- JSON
+- Requests
+- Pytest
+- GitHub Actions
+
+---
+
+## ▶️ Como executar o projeto
+
+Instale as dependências:
+
+```bash
+pip install -r requirements.txt
+
+python src/main.py
