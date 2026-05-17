@@ -1,13 +1,13 @@
-def test_add_task():
-    tasks = []
-    tasks.append({"task": "estudar", "done": False})
-    assert len(tasks) == 1
+import sys
+import os
 
-def test_remove_task():
-    tasks = [{"task": "teste", "done": False}]
-    tasks.pop(0)
-    assert len(tasks) == 0
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-def test_invalid_task():
-    task = ""
-    assert task.strip() == ""
+from src.main import get_study_tip
+
+
+def test_get_study_tip():
+    dica = get_study_tip()
+
+    assert dica is not None
+    assert isinstance(dica, str)
